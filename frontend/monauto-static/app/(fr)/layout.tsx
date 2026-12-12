@@ -6,6 +6,7 @@ import { homepageSchema } from "@/lib/schema";
 import { SITE_NAME, SITE_URL, SITE_DESCRIPTION, SOCIAL_LINKS, SITE_LEGAL } from "@/lib/site";
 import { SECTIONS, MENU_SECTIONS, sectionUrl } from "@/lib/categories";
 import { bricolage, inter } from "@/lib/fonts";
+import Logo from "@/components/Logo";
 
 // Gabarit repris de techno-play.com (2026-12-12) : en-tête collant avec les
 // grandes rubriques, pied de page en colonnes ; identité techcars (logo, rouge).
@@ -30,8 +31,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <header className="site-header">
           <div className="container">
             <a className="site-logo" href="/" aria-label={`${SITE_NAME}, accueil`}>
-              {/* eslint-disable-next-line @next/next/no-img-element -- export statique */}
-              <img className="site-logo__brand" src="/logo.png" alt={SITE_NAME} width={343} height={28} />
+              <Logo />
             </a>
             <nav className="site-nav" aria-label="Navigation principale">
               {menu.map((s) => (
@@ -52,8 +52,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <div className="footer-grid">
               <div>
                 <a className="site-logo site-logo--footer" href="/" aria-label={`${SITE_NAME}, accueil`}>
-                  {/* eslint-disable-next-line @next/next/no-img-element -- export statique */}
-                  <img className="site-logo__brand" src="/logo.png" alt={SITE_NAME} width={343} height={28} />
+                  <Logo />
                 </a>
                 <p className="footer-tagline">{SITE_DESCRIPTION}</p>
               </div>

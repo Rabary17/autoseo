@@ -4,6 +4,7 @@ import { UI, LANG_META, localizedCategories, localizedCategory, type Lang } from
 import { getTranslatedPosts } from "@/lib/translations";
 import LanguageSwitcher from "./LanguageSwitcher";
 import { bricolage, inter } from "@/lib/fonts";
+import Logo from "@/components/Logo";
 import "../../app/globals.css";
 
 // Mise en page racine des versions étrangères (/en/, /it/, /de/, /es/) :
@@ -30,8 +31,7 @@ export default function LocaleShell({ lang, children }: { lang: Lang; children: 
         <header className="site-header">
           <div className="container">
             <a className="site-logo" href={`/${lang}/`} aria-label={`${SITE_NAME}, ${t.home}`}>
-              {/* eslint-disable-next-line @next/next/no-img-element -- export statique */}
-              <img className="site-logo__brand" src="/logo.png" alt={SITE_NAME} width={343} height={28} />
+              <Logo />
             </a>
             <nav className="site-nav" aria-label={t.mainNav}>
               {rubriques.slice(0, 6).map((c) => (
@@ -51,8 +51,7 @@ export default function LocaleShell({ lang, children }: { lang: Lang; children: 
             <div className="footer-grid">
               <div>
                 <a className="site-logo site-logo--footer" href={`/${lang}/`} aria-label={`${SITE_NAME}, ${t.home}`}>
-                  {/* eslint-disable-next-line @next/next/no-img-element -- export statique */}
-                  <img className="site-logo__brand" src="/logo.png" alt={SITE_NAME} width={343} height={28} />
+                  <Logo />
                 </a>
                 <p className="footer-tagline">{t.siteDescription}</p>
               </div>

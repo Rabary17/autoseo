@@ -139,7 +139,7 @@ a:hover { color: var(--brand-hover); text-decoration-thickness: 2px; }
   color: var(--fg);
 }
 .site-logo:hover { color: var(--fg); text-decoration: none; }
-.site-logo img { display: block; }
+.site-logo img, .site-logo picture { display: block; }
 .site-logo span {
   font-family: var(--font-display), system-ui, sans-serif;
   font-weight: 700;
