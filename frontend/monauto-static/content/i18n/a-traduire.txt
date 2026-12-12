@@ -1,0 +1,18 @@
+# Articles français à traduire en EN / IT / DE / ES (un slug par ligne).
+# Lu par .github/workflows/traductions-techcars.yml à chaque push : les
+# articles déjà traduits sont ignorés (et l'anglais est sauté quand un article
+# anglais historique existe déjà, voir legacy-en.json).
+#
+# Lot de lancement (2026-12-12) : les pages les plus vues dans la Search
+# Console (sept.–déc. 2026), en écartant les démarches purement françaises
+# (carte grise, cerfa, malus), sans intérêt pour un lecteur étranger.
+aide-locale-achat-vae
+station-hydrogene-france-carte
+assurance-trottinette-obligatoire
+blablacar-daily-avis
+velo-cargo-electrique-famille
+amenagement-utilitaire-artisan
+e85-fiabilite-moteur-long-terme
+entretien-velo-electrique-cout
+dacia-sandero-vs-clio-vi-prix-reel
+fourgon-3m3-vs-6m3-usages

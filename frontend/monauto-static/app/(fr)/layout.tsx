@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import "./globals.css";
+import "../globals.css";
+import LanguageSwitcher from "@/components/i18n/LanguageSwitcher";
 import JsonLd from "@/components/JsonLd";
 import { homepageSchema } from "@/lib/schema";
 import { SITE_NAME, SITE_URL, SITE_DESCRIPTION, SOCIAL_LINKS } from "@/lib/site";
@@ -29,6 +30,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               Rubriques
             </Link>
           </nav>
+          <LanguageSwitcher current="fr" />
         </header>
         <main className="wrap" style={{ paddingTop: 20 }}>
           {children}

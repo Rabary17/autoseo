@@ -8,6 +8,8 @@ import { articleSchema, faqSchema } from "@/lib/schema";
 import JsonLd from "@/components/JsonLd";
 import { formatDate } from "@/lib/format";
 import { pageMetadata } from "@/lib/seo";
+import { versionsOf, hreflangOf, frenchOfLegacy } from "@/lib/translations";
+import ArticleLanguages from "@/components/i18n/ArticleLanguages";
 
 export function generateStaticParams() {
   const slugsPosts = getAllPosts().map((p) => ({ slug: p.slug }));
@@ -18,14 +20,19 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const post = getPostBySlug(slug);
-  if (post)
-    return pageMetadata({
+  if (post) {
+    const meta = pageMetadata({
       title: post.title,
       description: post.description,
       path: `/${post.slug}/`,
       type: "article",
       image: resolveCoverImage(post).src,
     });
+    // hreflang : versions traduites (ou, pour un article anglais historique, son original français).
+    const frSlug = post.locale === "en" ? frenchOfLegacy(post.slug) : post.slug;
+    const languages = frSlug ? hreflangOf(versionsOf(frSlug)) : undefined;
+    return languages ? { ...meta, alternates: { ...meta.alternates, languages } } : meta;
+  }
   const hub = getHubBySlug(slug);
   if (hub)
     return pageMetadata({
@@ -70,6 +77,11 @@ export default async function ItemPage({ params }: { params: Promise<{ slug: str
               )}
             </span>
           </div>
+          {post.locale === "fr" ? (
+            <ArticleLanguages current="fr" versions={versionsOf(post.slug)} />
+          ) : frenchOfLegacy(post.slug) ? (
+            <ArticleLanguages current="en" versions={versionsOf(frenchOfLegacy(post.slug)!)} />
+          ) : null}
         </div>
         {cover.src && (
           <div className="article__hero">

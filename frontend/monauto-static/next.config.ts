@@ -11,6 +11,9 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true, // l'optimiseur d'image Next.js ne fonctionne pas en export statique
   },
+  // Plusieurs mises en page racines (français + /en/ /it/ /de/ /es/, voir
+  // lib/i18n.ts) : la 404 est déclarée dans app/global-not-found.tsx.
+  experimental: { globalNotFound: true },
 };
 
 export default nextConfig;

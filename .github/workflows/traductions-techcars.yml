@@ -1,0 +1,91 @@
+# Traductions EN / IT / DE / ES des articles de techcars.fr
+# (frontend/monauto-static — voir lib/i18n.ts et scripts/i18n/traduire.js).
+#
+# Tourne à chaque push sur main qui ajoute ou modifie un article français ou
+# la liste content/i18n/a-traduire.txt, chaque jour à 07:53 UTC (rattrapage),
+# et à la demande (onglet Actions). Traduit :
+#   - la liste a-traduire.txt (lot de lancement, ajouts manuels) ;
+#   - tout article français daté du lancement des langues ou après, qui n'a
+#     pas encore ses traductions (nouveaux articles).
+# Les articles déjà traduits sont ignorés : relancer ne coûte rien.
+#
+# Secret requis : CLAUDE_CODE_OAUTH_TOKEN (abonnement Claude, généré avec
+# `claude setup-token`) — jamais ANTHROPIC_API_KEY.
+
+name: Traductions techcars
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "frontend/monauto-static/content/posts/**"
+      - "frontend/monauto-static/content/i18n/a-traduire.txt"
+  schedule:
+    - cron: "53 7 * * *"
+  workflow_dispatch:
+    inputs:
+      slugs:
+        description: "Slugs français à (re)traduire, séparés par des virgules (vide = liste + manquants)"
+        default: ""
+      force:
+        description: "Retraduire même si la traduction existe"
+        type: boolean
+        default: false
+
+concurrency:
+  group: techcars-contenu-main
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  traduire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    defaults:
+      run:
+        working-directory: frontend/monauto-static
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Installer les dépendances
+        run: npm ci
+
+      - name: Installer la CLI Claude Code (auth par abonnement, pas l'API)
+        run: |
+          curl -fsSL https://claude.ai/install.sh | bash
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Traduire
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          if [ -n "${{ github.event.inputs.slugs }}" ]; then
+            node scripts/i18n/traduire.js --slugs "${{ github.event.inputs.slugs }}" ${{ github.event.inputs.force == 'true' && '--force' || '' }} || true
+          else
+            node scripts/i18n/traduire.js --fichier content/i18n/a-traduire.txt --manquants --depuis 2026-12-12 --max 6 || true
+          fi
+
+      - name: Vérifier le build
+        run: npx next build
+
+      - name: Publier
+        run: |
+          git config user.name "traductions[bot]"
+          git config user.email "traductions@techcars.fr"
+          git add content/i18n
+          if git diff --cached --quiet; then
+            echo "Rien de nouveau."
+            exit 0
+          fi
+          N=$(git diff --cached --name-only --diff-filter=A -- content/i18n | grep -c '\.md$' || true)
+          git commit -q -m "feat(i18n): ${N} traduction(s) EN/IT/DE/ES techcars"
+          git pull -q --rebase origin main
+          git push -q origin HEAD:main

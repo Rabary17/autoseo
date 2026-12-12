@@ -1,5 +1,7 @@
 import { SITE_NAME, SITE_DESCRIPTION, SITE_URL } from "@/lib/site";
 import { getAllHubs, getAllPosts } from "@/lib/posts";
+import { LANGS, LANG_META } from "@/lib/i18n";
+import { getTranslatedPosts } from "@/lib/translations";
 
 // Fichier llms.txt (https://llmstxt.org) : pages piliers et articles récents,
 // en URL canoniques. Généré au build (export statique).
@@ -20,6 +22,11 @@ export function GET() {
     "## Articles récents",
     ...recents.map((p) => `- [${p.title}](${SITE_URL}/${p.slug}/)`),
     "",
+    ...LANGS.flatMap((lang) => {
+      const traduits = getTranslatedPosts(lang);
+      if (traduits.length === 0) return [];
+      return [`## Articles (${LANG_META[lang].name})`, ...traduits.map((p) => `- [${p.title}](${SITE_URL}${p.url})`), ""];
+    }),
   ];
 
   return new Response(lignes.join("\n"), {

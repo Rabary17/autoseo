@@ -728,3 +728,17 @@ body.reading .article__hero{margin-left:calc(var(--gutter)*-1);margin-right:calc
 .blog-title{font-family:var(--font-display);font-size:clamp(2rem,1.4rem + 2.6vw,3.2rem);line-height:1.08;letter-spacing:-.02em;margin:0;color:var(--ink)}
 .blog-lead{margin:12px 0 28px;color:var(--muted);max-width:60ch}
 .blog-pager{margin-top:32px}
+
+/* ---- Versions étrangères (EN/IT/DE/ES) — lib/i18n.ts ---- */
+.appbar__nav{margin-left:auto}
+.lang-menu{position:relative;font-size:14px;font-weight:600;flex:0 0 auto}
+.lang-menu summary{list-style:none;cursor:pointer;padding:6px 10px;border:1px solid var(--line);border-radius:8px;color:var(--ink)}
+.lang-menu summary::-webkit-details-marker{display:none}
+.lang-menu summary::after{content:" ▾";font-size:.7em}
+.lang-menu__panel{position:absolute;right:0;top:calc(100% + 6px);z-index:60;list-style:none;margin:0;padding:6px;min-width:140px;
+  background:var(--paper);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.lang-menu__panel a,.lang-menu__panel span{display:block;padding:6px 10px;border-radius:6px;color:var(--ink);text-decoration:none;font-weight:500}
+.lang-menu__panel a:hover{background:var(--surface-2)}
+.lang-menu__panel span{opacity:.6}
+.article-langs{font-size:14px;margin:0 0 12px;color:var(--muted)}
+.translation-note{font-size:13.5px;color:var(--muted);font-style:italic;margin:24px 0}

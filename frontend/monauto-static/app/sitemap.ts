@@ -3,6 +3,8 @@ import { SITE_URL } from "@/lib/site";
 import { CATEGORIES } from "@/lib/categories";
 import { AUTHORS } from "@/lib/authors";
 import { getAllPosts, getAllHubs } from "@/lib/posts";
+import { LANGS } from "@/lib/i18n";
+import { getTranslatedPosts } from "@/lib/translations";
 
 // Export statique (output: "export") : la route doit être figée au build.
 export const dynamic = "force-static";
@@ -34,5 +36,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
         ...(modifie ? { lastModified: new Date(modifie) } : {}),
       };
     }),
+    // Versions étrangères (lib/i18n.ts) : accueils et articles traduits.
+    ...LANGS.filter((lang) => getTranslatedPosts(lang).length > 0).map((lang) => ({ url: `${SITE_URL}/${lang}/` })),
+    ...LANGS.flatMap((lang) =>
+      getTranslatedPosts(lang).map((p) => {
+        const modifie = p.updated || p.date;
+        return { url: `${SITE_URL}${p.url}`, ...(modifie ? { lastModified: new Date(modifie) } : {}) };
+      })
+    ),
   ];
 }
