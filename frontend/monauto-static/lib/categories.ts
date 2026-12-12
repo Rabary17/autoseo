@@ -48,3 +48,51 @@ export function getCategory(slug: string | undefined): Category | undefined {
 export function categoryUrl(category: Category) {
   return `/categorie/${category.slug}/`;
 }
+
+// Grandes rubriques (champ `section`) avec un identifiant d'ancre et un
+// libellé court pour le menu — design techno-play du 2026-12-12 : le menu
+// principal liste les rubriques, la page /rubriques/ les regroupe.
+export interface Section {
+  name: string;
+  slug: string;
+  short: string;
+  categories: Category[];
+}
+
+const COURTS: Record<string, string> = {
+  "Camping-car & van": "Camping-car",
+  "Utilitaires & flottes pro": "Utilitaires",
+  "Électrique & hybride": "Électrique",
+  "Vélo & nouvelles mobilités": "Vélo",
+  "Carte grise & démarches": "Démarches",
+  "Mobilité partagée & transports": "Mobilité partagée",
+  "Entretien & révision": "Entretien",
+  "Carburants & consommation": "Carburants",
+  "Combien ça coûte vraiment": "Coûts",
+  "Sport auto & passion": "Sport auto",
+  "Actualités": "Actus",
+};
+
+const slugifier = (s: string) =>
+  s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+
+export const SECTIONS: Section[] = [...new Set(CATEGORIES.map((c) => c.section))].map((name) => ({
+  name,
+  slug: slugifier(name),
+  short: COURTS[name] ?? name,
+  categories: CATEGORIES.filter((c) => c.section === name),
+}));
+
+export function sectionUrl(section: Section) {
+  return `/rubriques/#${section.slug}`;
+}
+
+/** Rubriques mises en avant dans le menu principal (les plus fournies). */
+export const MENU_SECTIONS = [
+  "Camping-car & van",
+  "Utilitaires & flottes pro",
+  "Électrique & hybride",
+  "Vélo & nouvelles mobilités",
+  "Carte grise & démarches",
+  "Mobilité partagée & transports",
+];

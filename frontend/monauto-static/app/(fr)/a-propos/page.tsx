@@ -17,7 +17,8 @@ export default function AboutPage() {
   const team = AUTHORS.filter((a) => a.slug !== DEFAULT_AUTHOR_SLUG);
 
   return (
-    <div className="prose">
+    <div className="page">
+      <article className="post-content">
       <h1>À propos de {SITE_NAME}</h1>
       <p>{SITE_DESCRIPTION}</p>
 
@@ -56,6 +57,7 @@ export default function AboutPage() {
           .
         </p>
       )}
+      </article>
     </div>
   );
 }

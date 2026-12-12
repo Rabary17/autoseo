@@ -44,49 +44,63 @@ export default function LocaleHome({ lang }: { lang: Lang }) {
           description: t.siteDescription,
         }}
       />
-      <section className="hp-section" style={{ paddingTop: 24 }}>
-        <p className="hp-eyebrow">
-          <span className="hp-dot" aria-hidden="true" />
-          {SITE_NAME}
-        </p>
-        <h1>{t.heroTitle}</h1>
-        <p className="hp-lead">{t.heroLead}</p>
-        {rubriques.length > 0 ? (
-          <nav aria-label={t.themes} style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 16 }}>
-            {rubriques.map((c) => (
-              <a key={c.slug} className="chip" href={c.url}>
-                {c.title}
-              </a>
-            ))}
-          </nav>
-        ) : null}
+      <section className="container hero hero--split">
+        <div className="hero__text">
+          <div className="hero-eyebrow">
+            <span className="dot" aria-hidden="true" />
+            <span>{SITE_NAME}</span>
+          </div>
+          <h1>{t.heroTitle}</h1>
+          <p className="lead">{t.heroLead}</p>
+          {rubriques.length > 0 ? (
+            <div className="hero-actions">
+              {rubriques.slice(0, 3).map((c) => (
+                <a key={c.slug} className="btn btn--secondary" href={c.url}>
+                  {c.title}
+                </a>
+              ))}
+            </div>
+          ) : null}
+        </div>
+        <figure className="hero__visual">
+          {/* eslint-disable-next-line @next/next/no-img-element -- export statique */}
+          <img
+            src="/images/accueil-hero-1920.webp"
+            srcSet="/images/accueil-hero-800.webp 800w, /images/accueil-hero-1920.webp 1920w"
+            sizes="(min-width: 960px) 45vw, 100vw"
+            width={1920}
+            height={1440}
+            alt=""
+            fetchPriority="high"
+          />
+        </figure>
       </section>
 
-      <section className="hp-section" id="latest">
-        <div className="hp-head">
+      <section id="latest" className="home-section">
+        <div className="container">
           <h2>{t.latest}</h2>
+          <p className="section-intro">{t.latestIntro}</p>
+          {posts.length > 0 ? (
+            <div className="article-grid">
+              {posts.map((p) => (
+                <LocaleCard key={p.slug} post={p} href={p.url} lang={lang} />
+              ))}
+            </div>
+          ) : (
+            <p className="empty-state">{t.emptyCategory}</p>
+          )}
         </div>
-        <p>{t.latestIntro}</p>
-        {posts.length > 0 ? (
-          <div className="hp-grid">
-            {posts.map((p) => (
-              <LocaleCard key={p.slug} post={p} href={p.url} lang={lang} />
-            ))}
-          </div>
-        ) : (
-          <p className="hp-empty">{t.emptyCategory}</p>
-        )}
       </section>
 
       {historiques.length > 0 ? (
-        <section className="hp-section">
-          <div className="hp-head">
+        <section className="home-section">
+          <div className="container">
             <h2>{t.englishArchive}</h2>
-          </div>
-          <div className="hp-grid">
-            {historiques.map((p) => (
-              <LocaleCard key={p.slug} post={p} href={`/${p.slug}/`} lang={lang} />
-            ))}
+            <div className="article-grid">
+              {historiques.map((p) => (
+                <LocaleCard key={p.slug} post={p} href={`/${p.slug}/`} lang={lang} />
+              ))}
+            </div>
           </div>
         </section>
       ) : null}

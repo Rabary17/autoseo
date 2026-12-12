@@ -9,6 +9,8 @@ import { getTranslatedPost, getTranslatedPosts, versionsOf, hreflangOf } from "@
 import JsonLd from "@/components/JsonLd";
 import LocaleCard from "./LocaleCard";
 import ArticleLanguages from "./ArticleLanguages";
+import Breadcrumbs from "@/components/Breadcrumbs";
+import AuthorAvatar from "@/components/AuthorAvatar";
 
 // Segment /<langue>/<slug>/ : un article traduit, ou une rubrique traduite.
 
@@ -63,23 +65,29 @@ export function localeSlugMetadata(lang: Lang, slug: string): Metadata {
 
 export default function LocaleSlug({ lang, slug }: { lang: Lang; slug: string }) {
   const t = UI[lang];
+  const home = { name: t.home, href: `/${lang}/` };
 
   const rubrique = localizedCategoryBySlug(lang, slug);
   if (rubrique) {
     const posts = getTranslatedPosts(lang).filter((p) => localizedCategory(lang, p.category)?.slug === rubrique.slug);
     return (
-      <section className="hp-section" style={{ paddingTop: 24 }}>
-        <h1>{rubrique.title}</h1>
-        {posts.length > 0 ? (
-          <div className="hp-grid">
-            {posts.map((p) => (
-              <LocaleCard key={p.slug} post={p} href={p.url} lang={lang} />
-            ))}
-          </div>
-        ) : (
-          <p className="hp-empty">{t.emptyCategory}</p>
-        )}
-      </section>
+      <div className="container hub">
+        <Breadcrumbs items={[home, { name: rubrique.title, href: rubrique.url }]} label={t.mainNav} />
+        <header className="hub-header">
+          <h1>{rubrique.title}</h1>
+        </header>
+        <section className="hub-section">
+          {posts.length > 0 ? (
+            <div className="article-grid">
+              {posts.map((p) => (
+                <LocaleCard key={p.slug} post={p} href={p.url} lang={lang} />
+              ))}
+            </div>
+          ) : (
+            <p className="empty-state">{t.emptyCategory}</p>
+          )}
+        </section>
+      </div>
     );
   }
 
@@ -91,81 +99,119 @@ export default function LocaleSlug({ lang, slug }: { lang: Lang; slug: string })
   const categorie = localizedCategory(lang, post.category);
   const faq = extraireFaq(post.contentHtml);
   const pageUrl = `${SITE_URL}${post.url}`;
-  const related = getTranslatedPosts(lang)
-    .filter((p) => p.slug !== post.slug && categorie && localizedCategory(lang, p.category)?.slug === categorie.slug)
-    .slice(0, 3);
+  const autres = getTranslatedPosts(lang).filter((p) => p.slug !== post.slug);
+  const related = categorie ? autres.filter((p) => localizedCategory(lang, p.category)?.slug === categorie.slug).slice(0, 3) : [];
+  const recents = autres.slice(0, 6);
+  const crumbs = [home];
+  if (categorie) crumbs.push({ name: categorie.title, href: categorie.url });
+  crumbs.push({ name: post.title, href: post.url });
 
   return (
-    <article>
-      <JsonLd
-        data={{
-          ...articleSchema(post),
-          "@id": `${pageUrl}#article`,
-          url: pageUrl,
-          mainEntityOfPage: { "@id": pageUrl },
-          ...(categorie ? { articleSection: categorie.title } : {}),
-          inLanguage: LANG_META[lang].intl,
-          translationOfWork: { "@id": `${SITE_URL}/${post.frSlug}/#article` },
-        }}
-      />
-      {faq.length > 0 ? <JsonLd data={faqSchema(faq)} /> : null}
-      <div className="article__head">
-        {categorie && (
-          <a className="eyebrow" href={categorie.url}>
-            {categorie.title}
-          </a>
-        )}
-        <h1 className="article__title">{post.title}</h1>
-        <div className="article__byline">
-          {author?.image && <img className="avatar" src={author.image} alt={author.name} />}
-          <span>
-            {author && (
-              <>
-                {t.by} <a href={authorUrl(author)}>{author.name}</a>
-              </>
-            )}
-            {author && post.date && <span aria-hidden="true"> · </span>}
-            {post.date && <time dateTime={post.date}>{formatDateLang(post.date, lang)}</time>}
-            {post.updated && post.updated !== post.date && (
-              <>
-                <span aria-hidden="true"> · </span>
-                {t.updatedOn} <time dateTime={post.updated}>{formatDateLang(post.updated, lang)}</time>
-              </>
-            )}
-          </span>
+    <div className="page">
+      <Breadcrumbs items={crumbs} label={t.mainNav} />
+      <div className="post-layout">
+        <div className="post-main">
+          <article className="post-content">
+            <JsonLd
+              data={{
+                ...articleSchema(post),
+                "@id": `${pageUrl}#article`,
+                url: pageUrl,
+                mainEntityOfPage: { "@id": pageUrl },
+                ...(categorie ? { articleSection: categorie.title } : {}),
+                inLanguage: LANG_META[lang].intl,
+                translationOfWork: { "@id": `${SITE_URL}/${post.frSlug}/#article` },
+              }}
+            />
+            {faq.length > 0 ? <JsonLd data={faqSchema(faq)} /> : null}
+            {categorie ? (
+              <a className="tag" href={categorie.url}>
+                {categorie.title}
+              </a>
+            ) : null}
+            <h1>{post.title}</h1>
+            <p className="post-meta">
+              {author ? (
+                <>
+                  {t.by} <a href={authorUrl(author)}>{author.name}</a>
+                </>
+              ) : null}
+              {author && post.date ? <span aria-hidden="true"> · </span> : null}
+              {post.date ? <time dateTime={post.date}>{formatDateLang(post.date, lang)}</time> : null}
+              {post.updated && post.updated !== post.date ? (
+                <>
+                  <span aria-hidden="true"> · </span>
+                  {t.updatedOn} <time dateTime={post.updated}>{formatDateLang(post.updated, lang)}</time>
+                </>
+              ) : null}
+            </p>
+            <ArticleLanguages current={lang} versions={versionsOf(post.frSlug)} />
+            {cover.src ? (
+              // eslint-disable-next-line @next/next/no-img-element -- export statique
+              <img className="post-hero-image" src={cover.src} alt={post.imageAlt || post.title} width={1200} height={630} fetchPriority="high" />
+            ) : null}
+            <div dangerouslySetInnerHTML={{ __html: post.contentHtml }} />
+            <p className="translation-note">{t.translationNote}</p>
+          </article>
+
+          {author ? (
+            <aside className="author-box" aria-label={t.aboutAuthor}>
+              <AuthorAvatar author={author} size={72} />
+              <div className="author-box__body">
+                <span className="author-box__eyebrow">{t.aboutAuthor}</span>
+                <h2 className="author-box__name">
+                  <a href={authorUrl(author)}>{author.name}</a>
+                </h2>
+                <p className="author-box__role">{SITE_NAME}</p>
+              </div>
+            </aside>
+          ) : null}
+
+          {related.length > 0 ? (
+            <section className="related">
+              <h2>{t.readAlso}</h2>
+              <div className="article-grid">
+                {related.map((p) => (
+                  <LocaleCard key={p.slug} post={p} href={p.url} lang={lang} />
+                ))}
+              </div>
+            </section>
+          ) : null}
         </div>
-        <ArticleLanguages current={lang} versions={versionsOf(post.frSlug)} />
+
+        {recents.length > 0 ? (
+          <aside className="post-sidebar" aria-labelledby="recent-articles">
+            <h2 id="recent-articles">{t.latest}</h2>
+            <ol className="recent-list">
+              {recents.map((p) => {
+                const c = resolveCoverImage(p);
+                const cat = localizedCategory(lang, p.category);
+                return (
+                  <li key={p.slug} className="recent-item">
+                    {c.src ? (
+                      <a className="recent-item__thumb" href={p.url} tabIndex={-1} aria-hidden="true">
+                        {/* eslint-disable-next-line @next/next/no-img-element -- export statique */}
+                        <img src={c.src} alt="" width={160} height={90} loading="lazy" />
+                      </a>
+                    ) : null}
+                    <div className="recent-item__corps">
+                      {cat ? (
+                        <a className="recent-item__tag" href={cat.url}>
+                          {cat.title}
+                        </a>
+                      ) : null}
+                      <a className="recent-item__titre" href={p.url}>
+                        {p.title}
+                      </a>
+                      <time dateTime={p.date}>{formatDateLang(p.date, lang)}</time>
+                    </div>
+                  </li>
+                );
+              })}
+            </ol>
+          </aside>
+        ) : null}
       </div>
-      {cover.src && (
-        <div className="article__hero">
-          <img src={cover.src} alt={post.imageAlt || post.title} />
-        </div>
-      )}
-      <div className="prose" dangerouslySetInnerHTML={{ __html: post.contentHtml }} />
-      <p className="translation-note">{t.translationNote}</p>
-      {author && (
-        <div className="author-box">
-          {author.image && <img className="avatar" src={author.image} alt={author.name} />}
-          <div>
-            <p className="author-box__name">{author.name}</p>
-            <a className="author-box__link" href={authorUrl(author)}>
-              {t.aboutAuthor} {t.frenchOnly}
-            </a>
-          </div>
-        </div>
-      )}
-      {related.length > 0 ? (
-        <section className="hp-section">
-          <div className="hp-head">
-            <h2>{t.readAlso}</h2>
-          </div>
-          <div className="hp-grid">
-            {related.map((p) => (
-              <LocaleCard key={p.slug} post={p} href={p.url} lang={lang} />
-            ))}
-          </div>
-        </section>
-      ) : null}
-    </article>
+    </div>
   );
 }

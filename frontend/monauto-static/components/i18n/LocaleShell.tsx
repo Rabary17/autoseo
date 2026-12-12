@@ -3,6 +3,7 @@ import { SITE_NAME, SITE_URL, SOCIAL_LINKS } from "@/lib/site";
 import { UI, LANG_META, localizedCategories, localizedCategory, type Lang } from "@/lib/i18n";
 import { getTranslatedPosts } from "@/lib/translations";
 import LanguageSwitcher from "./LanguageSwitcher";
+import { bricolage, inter } from "@/lib/fonts";
 import "../../app/globals.css";
 
 // Mise en page racine des versions étrangères (/en/, /it/, /de/, /es/) :
@@ -24,62 +25,71 @@ export default function LocaleShell({ lang, children }: { lang: Lang; children: 
   const rubriques = localizedCategories(lang).filter((c) => posts.some((p) => localizedCategory(lang, p.category)?.slug === c.slug));
   const year = new Date().getFullYear();
   return (
-    <html lang={lang}>
+    <html lang={lang} className={`${bricolage.variable} ${inter.variable}`}>
       <body>
-        <header className="appbar">
-          <a className="appbar__logo" href={`/${lang}/`} aria-label={`${SITE_NAME} — ${t.home}`}>
-            <img className="appbar__brand" src="/logo.png" alt={SITE_NAME} width={343} height={28} />
-          </a>
-          <nav className="appbar__nav" aria-label={t.mainNav}>
-            {rubriques.slice(0, 4).map((c) => (
-              <a key={c.slug} className="chip" href={c.url}>
-                {c.title}
-              </a>
-            ))}
-          </nav>
-          <LanguageSwitcher current={lang} />
+        <header className="site-header">
+          <div className="container">
+            <a className="site-logo" href={`/${lang}/`} aria-label={`${SITE_NAME}, ${t.home}`}>
+              {/* eslint-disable-next-line @next/next/no-img-element -- export statique */}
+              <img className="site-logo__brand" src="/logo.png" alt={SITE_NAME} width={343} height={28} />
+            </a>
+            <nav className="site-nav" aria-label={t.mainNav}>
+              {rubriques.slice(0, 6).map((c) => (
+                <a key={c.slug} href={c.url}>
+                  {c.title}
+                </a>
+              ))}
+            </nav>
+            <LanguageSwitcher current={lang} />
+          </div>
         </header>
-        <main className="wrap" style={{ paddingTop: 20 }}>
-          {children}
-        </main>
-        <footer className="footer">
-          <div className="wrap">
-            <div className="footer__cols">
+
+        <main>{children}</main>
+
+        <footer className="site-footer">
+          <div className="container">
+            <div className="footer-grid">
               <div>
-                <img className="footer__brand" src="/logo-dark.png" alt={SITE_NAME} width={392} height={32} />
-                <p style={{ color: "rgba(255,255,255,.7)", maxWidth: "38ch", margin: "0 0 14px" }}>{t.siteDescription}</p>
-                {SOCIAL_LINKS.length > 0 && (
-                  <div className="footer__social">
-                    {SOCIAL_LINKS.map((s) => (
-                      <a key={s.label} href={s.url} target="_blank" rel="noopener noreferrer" aria-label={s.label}>
-                        {s.label[0]}
+                <a className="site-logo site-logo--footer" href={`/${lang}/`} aria-label={`${SITE_NAME}, ${t.home}`}>
+                  {/* eslint-disable-next-line @next/next/no-img-element -- export statique */}
+                  <img className="site-logo__brand" src="/logo.png" alt={SITE_NAME} width={343} height={28} />
+                </a>
+                <p className="footer-tagline">{t.siteDescription}</p>
+              </div>
+              {rubriques.length > 0 ? (
+                <nav aria-label={t.themes}>
+                  <span className="footer-heading">{t.themes}</span>
+                  <div className="footer-links">
+                    {rubriques.map((c) => (
+                      <a key={c.slug} href={c.url}>
+                        {c.title}
                       </a>
                     ))}
                   </div>
-                )}
-              </div>
-              <div>
-                <h2>{t.themes}</h2>
-                <ul>
-                  {rubriques.map((c) => (
-                    <li key={c.slug}>
-                      <a href={c.url}>{c.title}</a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div>
-                <h2>{t.theMedia}</h2>
-                <ul>
-                  <li>
-                    <a href="/a-propos/" hrefLang="fr">
-                      {t.about} {t.frenchOnly}
-                    </a>
-                  </li>
-                </ul>
-              </div>
+                </nav>
+              ) : null}
+              <nav aria-label={t.theMedia}>
+                <span className="footer-heading">{t.theMedia}</span>
+                <div className="footer-links">
+                  <a href="/a-propos/" hrefLang="fr">
+                    {t.about} <small>{t.frenchOnly}</small>
+                  </a>
+                </div>
+              </nav>
+              {SOCIAL_LINKS.length > 0 ? (
+                <nav aria-label="Social">
+                  <span className="footer-heading">Social</span>
+                  <div className="footer-links">
+                    {SOCIAL_LINKS.map((s) => (
+                      <a key={s.url} href={s.url} target="_blank" rel="noopener noreferrer me">
+                        {s.label}
+                      </a>
+                    ))}
+                  </div>
+                </nav>
+              ) : null}
             </div>
-            <p className="footer__legal">
+            <p className="footer-bottom">
               © {year} {SITE_NAME} — {t.rights}
             </p>
           </div>

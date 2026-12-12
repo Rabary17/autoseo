@@ -1,73 +1,99 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import "../globals.css";
-import LanguageSwitcher from "@/components/i18n/LanguageSwitcher";
 import JsonLd from "@/components/JsonLd";
+import LanguageSwitcher from "@/components/i18n/LanguageSwitcher";
 import { homepageSchema } from "@/lib/schema";
-import { SITE_NAME, SITE_URL, SITE_DESCRIPTION, SOCIAL_LINKS } from "@/lib/site";
+import { SITE_NAME, SITE_URL, SITE_DESCRIPTION, SOCIAL_LINKS, SITE_LEGAL } from "@/lib/site";
+import { SECTIONS, MENU_SECTIONS, sectionUrl } from "@/lib/categories";
+import { bricolage, inter } from "@/lib/fonts";
 
+// Gabarit repris de techno-play.com (2026-12-12) : en-tête collant avec les
+// grandes rubriques, pied de page en colonnes ; identité techcars (logo, rouge).
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: `${SITE_NAME} — Le média expert de l'auto et de la mobilité`, template: `%s — ${SITE_NAME}` },
   description: SITE_DESCRIPTION,
 };
 
+const INFO_LINKS = [
+  { label: "Blog", href: "/blog/" },
+  { label: "Toutes les rubriques", href: "/rubriques/" },
+  { label: "À propos", href: "/a-propos/" },
+];
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const year = new Date().getFullYear();
+  const menu = SECTIONS.filter((s) => MENU_SECTIONS.includes(s.name));
   return (
-    <html lang="fr">
+    <html lang="fr" className={`${bricolage.variable} ${inter.variable}`}>
       <body>
         <JsonLd data={homepageSchema()} />
-        <header className="appbar">
-          <Link className="appbar__logo" href="/" aria-label={`${SITE_NAME} — accueil`}>
-            <img className="appbar__brand" src="/logo.png" alt={SITE_NAME} width={343} height={28} />
-          </Link>
-          <nav className="appbar__nav" aria-label="Navigation principale">
-            <Link className="chip" href="/blog/">
-              Blog
-            </Link>
-            <Link className="chip" href="/rubriques/">
-              Rubriques
-            </Link>
-          </nav>
-          <LanguageSwitcher current="fr" />
+        <header className="site-header">
+          <div className="container">
+            <a className="site-logo" href="/" aria-label={`${SITE_NAME}, accueil`}>
+              {/* eslint-disable-next-line @next/next/no-img-element -- export statique */}
+              <img className="site-logo__brand" src="/logo.png" alt={SITE_NAME} width={343} height={28} />
+            </a>
+            <nav className="site-nav" aria-label="Navigation principale">
+              {menu.map((s) => (
+                <a key={s.slug} href={sectionUrl(s)}>
+                  {s.short}
+                </a>
+              ))}
+              <a href="/blog/">Blog</a>
+            </nav>
+            <LanguageSwitcher current="fr" />
+          </div>
         </header>
-        <main className="wrap" style={{ paddingTop: 20 }}>
-          {children}
-        </main>
-        <footer className="footer">
-          <div className="wrap">
-            <div className="footer__cols">
+
+        <main>{children}</main>
+
+        <footer className="site-footer">
+          <div className="container">
+            <div className="footer-grid">
               <div>
-                <img className="footer__brand" src="/logo-dark.png" alt={SITE_NAME} width={392} height={32} />
-                <p style={{ color: "rgba(255,255,255,.7)", maxWidth: "38ch", margin: "0 0 14px" }}>{SITE_DESCRIPTION}</p>
-                {SOCIAL_LINKS.length > 0 && (
-                  <div className="footer__social">
+                <a className="site-logo site-logo--footer" href="/" aria-label={`${SITE_NAME}, accueil`}>
+                  {/* eslint-disable-next-line @next/next/no-img-element -- export statique */}
+                  <img className="site-logo__brand" src="/logo.png" alt={SITE_NAME} width={343} height={28} />
+                </a>
+                <p className="footer-tagline">{SITE_DESCRIPTION}</p>
+              </div>
+              <nav aria-label="Rubriques">
+                <span className="footer-heading">Rubriques</span>
+                <div className="footer-links">
+                  {SECTIONS.map((s) => (
+                    <a key={s.slug} href={sectionUrl(s)}>
+                      {s.name}
+                    </a>
+                  ))}
+                </div>
+              </nav>
+              <nav aria-label="Le média">
+                <span className="footer-heading">Le média</span>
+                <div className="footer-links">
+                  {INFO_LINKS.map((l) => (
+                    <a key={l.href} href={l.href}>
+                      {l.label}
+                    </a>
+                  ))}
+                  <a href={`mailto:${SITE_LEGAL.contactEmail}`}>Contact</a>
+                </div>
+              </nav>
+              {SOCIAL_LINKS.length > 0 && (
+                <nav aria-label="Réseaux sociaux">
+                  <span className="footer-heading">Nous suivre</span>
+                  <div className="footer-links">
                     {SOCIAL_LINKS.map((s) => (
-                      <a key={s.label} href={s.url} target="_blank" rel="noopener noreferrer" aria-label={s.label}>
-                        {s.label[0]}
+                      <a key={s.url} href={s.url} target="_blank" rel="noopener noreferrer me">
+                        {s.label}
                       </a>
                     ))}
                   </div>
-                )}
-              </div>
-              <div>
-                <h2>Le média</h2>
-                <ul>
-                  <li>
-                    <Link href="/blog/">Blog</Link>
-                  </li>
-                  <li>
-                    <Link href="/rubriques/">Toutes les rubriques</Link>
-                  </li>
-                  <li>
-                    <Link href="/a-propos/">À propos</Link>
-                  </li>
-                </ul>
-              </div>
+                </nav>
+              )}
             </div>
-            <p className="footer__legal">
-              © {year} {SITE_NAME} — Tous droits réservés.
+            <p className="footer-bottom">
+              © {new Date().getFullYear()} {SITE_NAME}, un média édité par {SITE_LEGAL.legalName} ({SITE_LEGAL.addressLocality},{" "}
+              {SITE_LEGAL.addressCountry}). Tous droits réservés.
             </p>
           </div>
         </footer>
