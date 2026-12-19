@@ -3,7 +3,7 @@ title: "Peer-to-Peer Car Rental: Reviews, Pitfalls and Best Practices in 2026"
 description: "Peer-to-peer car rental in 2026 saves 25 to 45% vs a professional rental, insurance included. Here's what reviews say, and the pitfalls to check first."
 date: "2026-10-30"
 updated: "2026-11-23"
-author: "karim-belaid"
+author: "la-redaction"
 wp_id: 1645
 wp_locale: "en"
 image: "/images/articles/peer-to-peer-car-rental-guide-couverture.webp"

@@ -3,7 +3,7 @@ title: "Quel est le meilleur utilitaire compact en 2026 ? Comparatif fiabilité,
 description: "Pour un artisan, un livreur ou une petite flotte, le meilleur utilitaire compact combine fiabilité, coût maîtrisé et modularité. Comparatif 2026 des modèle"
 date: "2026-11-22"
 updated: "2026-11-23"
-author: "nathalie-moreau"
+author: "la-redaction"
 category: "choisir-un-utilitaire"
 wp_id: 1518
 wp_locale: "fr"

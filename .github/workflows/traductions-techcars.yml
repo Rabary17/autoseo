@@ -14,14 +14,20 @@
 
 name: Traductions techcars
 
+# EN PAUSE depuis le 2026-12-19 (plan d'action Search Console, avis de l'expert
+# Google) : techcars.fr n'a pas récupéré de la spam update d'août, et ajouter
+# quatre langues de traductions automatiques sur un site dans cet état relève du
+# risque « contenu à grande échelle ». Les déclencheurs automatiques (push et
+# cron quotidien) sont retirés ; le lancement manuel reste possible. Pour
+# réactiver, remettre ce bloc sous `on:` une fois le français reparti :
+#   push:
+#     branches: [main]
+#     paths:
+#       - "frontend/monauto-static/content/posts/**"
+#       - "frontend/monauto-static/content/i18n/a-traduire.txt"
+#   schedule:
+#     - cron: "53 7 * * *"
 on:
-  push:
-    branches: [main]
-    paths:
-      - "frontend/monauto-static/content/posts/**"
-      - "frontend/monauto-static/content/i18n/a-traduire.txt"
-  schedule:
-    - cron: "53 7 * * *"
   workflow_dispatch:
     inputs:
       slugs:

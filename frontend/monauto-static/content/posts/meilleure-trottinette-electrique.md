@@ -3,7 +3,7 @@ title: "Quelle est la meilleure trottinette électrique en 2026 ? Comparatif et 
 description: "Choisir une trottinette électrique en 2026 dépend de votre usage : trajets urbains, chemins accidentés ou budget serré. Voici les modèles les plus fiables "
 date: "2026-11-22"
 updated: "2026-11-23"
-author: "karim-belaid"
+author: "la-redaction"
 wp_id: 1743
 wp_locale: "fr"
 image: "/images/articles/meilleure-trottinette-electrique-1.webp"

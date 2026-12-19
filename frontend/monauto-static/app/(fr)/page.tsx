@@ -47,7 +47,7 @@ export default function HomePage() {
     const articles = posts.filter((p) => s.categories.some((c) => c.slug === p.category));
     return { section: s, articles, cover: articles.map((p) => resolveCoverImage(p)).find((c) => c.src) };
   }).filter((r) => r.articles.length > 0);
-  const redaction = AUTHORS.filter((a) => posts.some((p) => p.author === a.slug));
+  const redaction = AUTHORS;
 
   return (
     <>
@@ -176,7 +176,7 @@ export default function HomePage() {
         <section className="home-section">
           <div className="container">
             <h2>La rédaction</h2>
-            <p className="section-intro">Chaque article est confié à la personne dont c&apos;est le domaine.</p>
+            <p className="section-intro">Qui écrit et comment : une équipe, des outils d&apos;écriture assistée par IA, un rédacteur en chef responsable.</p>
             <ul className="team-grid">
               {redaction.map((author) => (
                 <li key={author.slug} className="card team-card">

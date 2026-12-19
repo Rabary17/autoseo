@@ -3,7 +3,7 @@ title: "Aires de camping-car gratuites en France : où les trouver et comment le
 description: "Plus de 500 aires accueillent gratuitement les camping-cars en France. Emplacements, services, règles de stationnement et erreurs à éviter pour voyager sereinement."
 date: "2026-11-22"
 updated: "2026-11-23"
-author: "nathalie-moreau"
+author: "la-redaction"
 wp_id: 1159
 wp_locale: "fr"
 image: "/images/articles/aires-camping-car-gratuites-france-couverture.webp"

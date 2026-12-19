@@ -1,0 +1,65 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/auteur/julien-fabre",
+      "destination": "/auteur/la-redaction/",
+      "permanent": true
+    },
+    {
+      "source": "/auteur/julien-fabre/",
+      "destination": "/auteur/la-redaction/",
+      "permanent": true
+    },
+    {
+      "source": "/auteur/thomas-lefevre",
+      "destination": "/auteur/la-redaction/",
+      "permanent": true
+    },
+    {
+      "source": "/auteur/thomas-lefevre/",
+      "destination": "/auteur/la-redaction/",
+      "permanent": true
+    },
+    {
+      "source": "/auteur/camille-roussel",
+      "destination": "/auteur/la-redaction/",
+      "permanent": true
+    },
+    {
+      "source": "/auteur/camille-roussel/",
+      "destination": "/auteur/la-redaction/",
+      "permanent": true
+    },
+    {
+      "source": "/auteur/sophie-andrieu",
+      "destination": "/auteur/la-redaction/",
+      "permanent": true
+    },
+    {
+      "source": "/auteur/sophie-andrieu/",
+      "destination": "/auteur/la-redaction/",
+      "permanent": true
+    },
+    {
+      "source": "/auteur/karim-belaid",
+      "destination": "/auteur/la-redaction/",
+      "permanent": true
+    },
+    {
+      "source": "/auteur/karim-belaid/",
+      "destination": "/auteur/la-redaction/",
+      "permanent": true
+    },
+    {
+      "source": "/auteur/nathalie-moreau",
+      "destination": "/auteur/la-redaction/",
+      "permanent": true
+    },
+    {
+      "source": "/auteur/nathalie-moreau/",
+      "destination": "/auteur/la-redaction/",
+      "permanent": true
+    }
+  ]
+}

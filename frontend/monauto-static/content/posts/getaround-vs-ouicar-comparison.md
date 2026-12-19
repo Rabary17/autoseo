@@ -3,7 +3,7 @@ title: "Getaround or Turo (ex-Ouicar): Which Car-Sharing Service Should You Choo
 description: "Ouicar became Turo in late 2023. Compare Getaround and Turo on pricing, insurance, availability and use cases before booking your next peer-to-peer rental."
 date: "2026-10-31"
 updated: "2026-11-23"
-author: "karim-belaid"
+author: "la-redaction"
 wp_id: 1646
 wp_locale: "en"
 image: "/images/articles/getaround-vs-ouicar-comparison-couverture.webp"

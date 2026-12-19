@@ -3,7 +3,7 @@ title: "Reprogrammation E85 vs boîtier : lequel choisir pour convertir sa voitu
 description: "Boîtier E85 ou reprogrammation moteur : coûts, homologation FE, fiabilité et économies réelles face à un gazole et un SP95 au plus haut en 2026."
 date: "2026-11-22"
 updated: "2026-11-23"
-author: "nathalie-moreau"
+author: "la-redaction"
 category: "e85-conversions"
 wp_id: 1119
 wp_locale: "fr"

@@ -3,7 +3,7 @@ title: "Taxe CO2 sur un véhicule d'occasion : calcul, exonération et malus en 
 description: "La taxe CO2 vise surtout les occasions importées. Seuil à 108 g/km en 2026, décote selon l'ancienneté, exonérations CTTE et famille nombreuse détaillées."
 date: "2026-11-22"
 updated: "2026-11-23"
-author: "sophie-andrieu"
+author: "la-redaction"
 category: "malus-taxes"
 wp_id: 907
 wp_locale: "fr"

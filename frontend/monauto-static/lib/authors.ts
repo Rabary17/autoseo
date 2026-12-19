@@ -18,6 +18,8 @@ export interface Author {
   /** Photo de profil carrée, sous public/ — déjà présente (migrée depuis
    * frontend/monauto/public/authors/). */
   image?: string;
+  /** "organization" = signature collective (pas une personne) — voir lib/schema.ts. */
+  kind?: "person" | "organization";
   shortBio: string;
   bio: string[];
   expertise: string[];
@@ -41,92 +43,30 @@ export const AUTHORS: Author[] = [
     socials: [],
   },
   {
-    slug: "julien-fabre",
-    name: "Julien Fabre",
-    initials: "JF",
-    role: "Mécanicien & rédacteur technique",
-    image: "/authors/julien-fabre.webp",
+    // Signature collective (décision du 2026-12-19) : les six profils d'auteurs
+    // d'origine étaient des personas inventés (biographies et photos fictives).
+    // Les consignes des évaluateurs de Google classent une information trompeuse
+    // sur l'auteur comme un signe de très faible qualité ; on signe donc
+    // honnêtement, sans personne inventée. Ne pas recréer de profil fictif ici.
+    slug: "la-redaction",
+    name: "La rédaction",
+    initials: "LR",
+    role: "Rédaction de TechCars",
+    kind: "organization",
     shortBio:
-      "Mécanicien pendant douze ans en atelier indépendant avant de se consacrer à l'écriture technique. Julien traduit les diagnostics en explications concrètes — combien ça coûte, peut-on le faire soi-même, jusqu'où attendre avant que ça casse pour de bon.",
+      "Les articles signés « La rédaction » sont préparés par l'équipe de TechCars avec des outils d'écriture assistée par IA, sous la responsabilité du rédacteur en chef.",
     bio: [
-      "Mécanicien pendant douze ans en atelier indépendant avant de se consacrer à l'écriture technique. Julien traduit les diagnostics en explications concrètes — combien ça coûte, peut-on le faire soi-même, jusqu'où attendre avant que ça casse pour de bon.",
+      "Les articles signés « La rédaction » sont préparés par l'équipe de TechCars avec des outils d'écriture assistée par IA, sous la responsabilité du rédacteur en chef.",
+      "Une erreur, une information dépassée ? Écris-nous via la page Contact : on corrige et on date la mise à jour.",
     ],
-    expertise: ["Entretien & révision", "Pannes & diagnostic", "Pièces détachées & accessoires"],
-    socials: [],
-  },
-  {
-    slug: "thomas-lefevre",
-    name: "Thomas Lefèvre",
-    initials: "TL",
-    role: "Essayeur automobile & passionné de sport auto",
-    image: "/authors/thomas-lefevre.webp",
-    shortBio:
-      "Ancien pilote amateur en circuit, Thomas essaie et compare les modèles avec un œil de conducteur exigeant plutôt que de commercial. Il aime les chiffres qui ne mentent pas : consommation réelle, fiabilité constatée, valeur de revente.",
-    bio: [
-      "Ancien pilote amateur en circuit, Thomas essaie et compare les modèles avec un œil de conducteur exigeant plutôt que de commercial. Il aime les chiffres qui ne mentent pas : consommation réelle, fiabilité constatée, valeur de revente.",
-    ],
-    expertise: ["Marques & modèles", "Essais & comparatifs", "Sport auto & passion", "Combien ça coûte vraiment"],
-    socials: [],
-  },
-  {
-    slug: "camille-roussel",
-    name: "Camille Roussel",
-    initials: "CR",
-    role: "Conseillère achat & spécialiste mobilité électrique",
-    image: "/authors/camille-roussel.webp",
-    shortBio:
-      "Camille accompagne les lecteurs dans leurs décisions d'achat — neuf, occasion ou électrique — avec un objectif simple : éviter les regrets à 10 000 km. Elle suit de près l'évolution des aides, de l'autonomie réelle et des coûts cachés de l'électrique.",
-    bio: [
-      "Camille accompagne les lecteurs dans leurs décisions d'achat — neuf, occasion ou électrique — avec un objectif simple : éviter les regrets à 10 000 km. Elle suit de près l'évolution des aides, de l'autonomie réelle et des coûts cachés de l'électrique.",
-    ],
-    expertise: ["Achat voiture neuve", "Voiture d'occasion", "Électrique & hybride"],
-    socials: [],
-  },
-  {
-    slug: "sophie-andrieu",
-    name: "Sophie Andrieu",
-    initials: "SA",
-    role: "Spécialiste démarches administratives auto",
-    image: "/authors/sophie-andrieu.webp",
-    shortBio:
-      "Sophie décortique les démarches (carte grise, assurance, permis) pour qu'elles prennent le moins de temps possible — délais réels, documents à ne pas oublier, pièges à éviter. Elle n'est pas juriste et le dit clairement quand une situation dépasse le cadre d'un guide pratique.",
-    bio: [
-      "Sophie décortique les démarches (carte grise, assurance, permis) pour qu'elles prennent le moins de temps possible — délais réels, documents à ne pas oublier, pièges à éviter. Elle n'est pas juriste et le dit clairement quand une situation dépasse le cadre d'un guide pratique.",
-    ],
-    expertise: ["Carte grise & démarches", "Assurance auto", "Permis & conduite"],
-    socials: [],
-  },
-  {
-    slug: "karim-belaid",
-    name: "Karim Belaïd",
-    initials: "KB",
-    role: "Spécialiste deux-roues & mobilités urbaines",
-    image: "/authors/karim-belaid.webp",
-    shortBio:
-      "Karim roule en scooter, moto et vélo électrique selon les trajets — et écrit avec ce mélange d'usages en tête plutôt qu'un seul mode de transport. Sujet de prédilection : ce qui marche vraiment en ville au quotidien, pas en brochure.",
-    bio: [
-      "Karim roule en scooter, moto et vélo électrique selon les trajets — et écrit avec ce mélange d'usages en tête plutôt qu'un seul mode de transport. Sujet de prédilection : ce qui marche vraiment en ville au quotidien, pas en brochure.",
-    ],
-    expertise: ["Moto & scooter", "Vélo & nouvelles mobilités", "Mobilité partagée & transports"],
-    socials: [],
-  },
-  {
-    slug: "nathalie-moreau",
-    name: "Nathalie Moreau",
-    initials: "NM",
-    role: "Spécialiste voyage & usages auto spécifiques",
-    image: "/authors/nathalie-moreau.webp",
-    shortBio:
-      "Nathalie a parcouru une bonne partie de l'Europe en camping-car et carbure aux itinéraires bien préparés. Elle couvre aussi les usages moins grand public — utilitaires, flottes pro, consommation — avec le même souci du détail pratique.",
-    bio: [
-      "Nathalie a parcouru une bonne partie de l'Europe en camping-car et carbure aux itinéraires bien préparés. Elle couvre aussi les usages moins grand public — utilitaires, flottes pro, consommation — avec le même souci du détail pratique.",
-    ],
-    expertise: ["Carburants & consommation", "Camping-car & van", "Utilitaires & flottes pro", "Road trips & voyage auto"],
+    expertise: ["Auto & mobilité"],
     socials: [],
   },
 ];
 
 export const DEFAULT_AUTHOR_SLUG = "andrianina-rabarivelo";
+// Signature par défaut d'un article sans auteur connu (anciens slugs de personas compris).
+export const REDACTION_SLUG = "la-redaction";
 
 export function getAuthor(slug: string | undefined): Author | undefined {
   return AUTHORS.find((a) => a.slug === slug);
@@ -136,7 +76,7 @@ export function resolveAuthor(value: string | undefined): Author {
   const bySlug = getAuthor(value);
   if (bySlug) return bySlug;
   const byName = AUTHORS.find((a) => a.name.toLowerCase() === value?.trim().toLowerCase());
-  return byName ?? (getAuthor(DEFAULT_AUTHOR_SLUG) as Author);
+  return byName ?? (getAuthor(REDACTION_SLUG) as Author);
 }
 
 export function authorUrl(author: Author) {

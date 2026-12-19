@@ -3,7 +3,7 @@ title: "Surconsommation d'essence : les 10 causes les plus fréquentes et commen
 description: "Une surconsommation de 1,5 à 2 L/100 km cache presque toujours une cause mécanique identifiable. Symptômes, coûts de réparation et seuils d'alerte en 2026."
 date: "2026-11-22"
 updated: "2026-11-23"
-author: "nathalie-moreau"
+author: "la-redaction"
 wp_id: 1104
 wp_locale: "fr"
 image: "/images/articles/surconsommation-causes-courantes-couverture.webp"

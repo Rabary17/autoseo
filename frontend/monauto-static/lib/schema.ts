@@ -83,6 +83,18 @@ export function homepageSchema() {
 function personNode(author: Author) {
   const pageUrl = `${SITE_URL}${authorUrl(author)}`;
   const portraitId = `${pageUrl}#portrait`;
+  // Signature collective : une organisation, jamais une fausse personne.
+  if (author.kind === "organization") {
+    return {
+      "@type": "Organization",
+      "@id": `${pageUrl}#person`,
+      name: `${author.name} de ${SITE_NAME}`,
+      url: pageUrl,
+      description: author.shortBio,
+      parentOrganization: organizationRef(),
+      mainEntityOfPage: { "@id": pageUrl },
+    };
+  }
   return {
     "@type": "Person",
     "@id": `${pageUrl}#person`,
@@ -102,6 +114,9 @@ function personNode(author: Author) {
 
 function personRef(author: Author) {
   const pageUrl = `${SITE_URL}${authorUrl(author)}`;
+  if (author.kind === "organization") {
+    return { "@type": "Organization", "@id": `${pageUrl}#person`, name: `${author.name} de ${SITE_NAME}`, url: pageUrl };
+  }
   return { "@type": "Person", "@id": `${pageUrl}#person`, name: author.name, url: pageUrl };
 }
 
@@ -111,7 +126,7 @@ export function profilePageSchema(author: Author) {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "ProfilePage",
+        "@type": author.kind === "organization" ? "AboutPage" : "ProfilePage",
         "@id": pageUrl,
         url: pageUrl,
         name: author.name,

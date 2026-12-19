@@ -3,7 +3,7 @@ title: "Utilitaire d’occasion à kilométrage élevé : comment bien choisir s
 description: "Acheter un utilitaire d’occasion avec un kilométrage élevé n’est pas un pari risqué si l’on cible les bons modèles et que l’on vérifie les points critiques"
 date: "2026-08-20"
 updated: "2026-11-23"
-author: "nathalie-moreau"
+author: "la-redaction"
 category: "choisir-un-utilitaire"
 wp_id: 1581
 wp_locale: "fr"

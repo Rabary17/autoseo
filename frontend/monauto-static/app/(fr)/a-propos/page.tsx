@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SITE_NAME, SITE_DESCRIPTION, SITE_LEGAL, SOCIAL_LINKS } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
-import { AUTHORS, DEFAULT_AUTHOR_SLUG, getAuthor, authorUrl, type Author } from "@/lib/authors";
+import { DEFAULT_AUTHOR_SLUG, REDACTION_SLUG, getAuthor, authorUrl, type Author } from "@/lib/authors";
 
 export const metadata: Metadata = pageMetadata({
   title: "À propos",
@@ -14,7 +14,7 @@ export const metadata: Metadata = pageMetadata({
 // référencée par `publishingPrinciples` dans le JSON-LD (lib/schema.ts).
 export default function AboutPage() {
   const editor = getAuthor(DEFAULT_AUTHOR_SLUG) as Author;
-  const team = AUTHORS.filter((a) => a.slug !== DEFAULT_AUTHOR_SLUG);
+  const redaction = getAuthor(REDACTION_SLUG) as Author;
 
   return (
     <div className="page">
@@ -28,14 +28,9 @@ export default function AboutPage() {
         parcours complet est sur <Link href={authorUrl(editor)}>sa page auteur</Link>.
       </p>
       <p>
-        Autour de lui, chaque sujet est confié à la personne dont c&apos;est la spécialité : {" "}
-        {team.map((author, i) => (
-          <span key={author.slug}>
-            {i > 0 && (i === team.length - 1 ? " et " : ", ")}
-            <Link href={authorUrl(author)}>{author.name}</Link> ({author.role.toLowerCase()})
-          </span>
-        ))}
-        .
+        Les autres articles sont signés <Link href={authorUrl(redaction)}>{redaction.name}</Link> : ils sont
+        préparés par l&apos;équipe avec des outils d&apos;écriture assistée par IA, sous la responsabilité du
+        rédacteur en chef. Une erreur ou une information dépassée ? Écris-nous, on corrige et on date la mise à jour.
       </p>
 
       <h2 id="editeur">Qui édite {SITE_NAME} ?</h2>

@@ -3,7 +3,7 @@ title: "Déclaration de cession de véhicule en ligne : les cas particuliers à 
 description: "Véhicule gagé, acheteur qui n'immatricule pas, vente à un professionnel : voici comment gérer les situations qui sortent du cadre classique de la déclaration de cession."
 date: "2026-11-22"
 updated: "2026-11-23"
-author: "sophie-andrieu"
+author: "la-redaction"
 category: "cession-achat"
 wp_id: 933
 wp_locale: "fr"

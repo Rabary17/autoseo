@@ -3,7 +3,7 @@ title: "Forfait Navigo télétravail : remboursement, règles et alternatives en
 description: "Le forfait Navigo reste remboursable même en télétravail. Taux de prise en charge, exonération fiscale et alternatives : les règles 2026 expliquées simplement."
 date: "2026-11-22"
 updated: "2026-11-23"
-author: "karim-belaid"
+author: "la-redaction"
 wp_id: 1385
 wp_locale: "fr"
 image: "/images/articles/forfait-navigo-teletravail-couverture.webp"

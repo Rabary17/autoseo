@@ -3,7 +3,7 @@ title: "Covoiturage domicile-travail : prime 2026, montant et conditions du Forf
 description: "Le Forfait Mobilités Durables finance jusqu'à 600 € par an de covoiturage domicile-travail, exonérés d'impôts. Montant, conditions et cumul avec les transports en commun."
 date: "2026-11-22"
 updated: "2026-11-23"
-author: "karim-belaid"
+author: "la-redaction"
 category: "covoiturage"
 wp_id: 1352
 wp_locale: "fr"

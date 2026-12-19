@@ -3,7 +3,7 @@ title: "Vélo cargo électrique famille : le guide complet pour bien choisir en 
 description: "Transporter ses enfants ou ses courses en ville sans voiture, c’est possible avec un vélo cargo électrique familial. Modèles, budget, aides et conseils pou"
 date: "2026-09-10"
 updated: "2026-11-23"
-author: "karim-belaid"
+author: "la-redaction"
 wp_id: 1879
 wp_locale: "fr"
 image: "/images/articles/velo-cargo-electrique-famille-couverture.webp"

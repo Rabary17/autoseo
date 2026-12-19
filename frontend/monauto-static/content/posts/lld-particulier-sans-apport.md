@@ -3,7 +3,7 @@ title: "LLD particulier sans apport : la location longue durée sans avance, est
 description: "La LLD sans apport permet de rouler en voiture neuve sans avance, avec entretien et assurance inclus. Mais est-ce plus avantageux qu’une LOA ou un crédit c"
 date: "2026-11-22"
 updated: "2026-11-23"
-author: "karim-belaid"
+author: "la-redaction"
 category: "location-courte-longue-duree"
 wp_id: 1492
 wp_locale: "fr"

@@ -2,6 +2,16 @@
 
 > Ce fichier est la mémoire de travail du projet, lisible par n'importe quel agent IA (Claude ou autre) qui reprend la main. Il doit rester à jour en permanence — voir [skills/gestion-de-projet.md](skills/gestion-de-projet.md) pour la règle de mise à jour.
 
+## 2026-12-19 : techcars.fr — personas d'auteurs retirés, traductions automatiques en pause (plan d'action Search Console)
+
+**Contexte** : rapport Search Console du 19/12 (0 clic sur 28 jours, position moyenne 70, 189 pages « Détectées, non indexées ») et avis de l'expert Google : profils d'auteurs inventés = interdit (consignes des évaluateurs du 10/12/2026), traductions automatiques en 4 langues = risqué (contenu à grande échelle).
+
+**Fait (frontend/monauto-static)** : les 6 personas (biographies et photos fictives) sont supprimés de `lib/authors.ts` ; les 172 articles sont signés `la-redaction` (signature collective, `Organization` en JSON-LD, page /auteur/la-redaction/ qui explique l'usage d'outils d'écriture assistée par IA sous la responsabilité du rédacteur en chef) ; `vercel.json` redirige en 301 les anciennes pages /auteur/<persona>/ ; À propos et accueil réécrits en conséquence. `traductions-techcars.yml` : déclencheurs push et cron retirés, lancement manuel conservé. Build statique vérifié en local.
+
+**Règle actée** : ne jamais recréer de profil d'auteur fictif. Un nom d'auteur = une personne réelle qui a écrit ou validé l'article.
+
+**Prochaine action concrète** : nettoyage des URL techniques dans Search Console (57 pages en 404, 67 bloquées par robots.txt, ancien sitemap www de 2021), puis reprise des pages qui marchaient avant août (stations hydrogène, malus famille nombreuse, applis aires de camping-car) avant toute relance de production.
+
 ## 2026-10-15 : article Sandero vs Clio VI inséré en brouillon WordPress (id 2034)
 
 **Action** : `node scripts/publish-test-article.js --slug=dacia-sandero-vs-clio-vi-prix-reel --apply` lancé depuis le poste (réseau OK). Catégories déjà présentes (571, 567), 5 images uploadées (médias 2029 à 2033), article inséré en `draft` (id 2034). Aucune publication.

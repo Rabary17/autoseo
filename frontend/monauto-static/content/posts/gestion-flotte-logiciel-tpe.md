@@ -3,7 +3,7 @@ title: "Gestion de flotte logiciel TPE : comment choisir une solution adaptée �
 description: "Un logiciel de gestion de flotte permet aux TPE de suivre leurs véhicules en temps réel, automatiser les tâches administratives et repérer les économies cachées. Comment choisir en 2026."
 date: "2026-08-21"
 updated: "2026-11-23"
-author: "nathalie-moreau"
+author: "la-redaction"
 category: "lld-gestion-de-flotte"
 wp_id: 1515
 wp_locale: "fr"

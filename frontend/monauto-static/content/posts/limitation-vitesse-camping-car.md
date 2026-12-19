@@ -3,7 +3,7 @@ title: "Limitation de vitesse camping-car : ce que dit la loi en France et en Eu
 description: "Un camping-car de moins de 3,5 t suit les mêmes limitations qu’une voiture, mais les modèles plus lourds suivent un régime à part. Voici les vitesses par p"
 date: "2026-11-22"
 updated: "2026-11-23"
-author: "nathalie-moreau"
+author: "la-redaction"
 category: "assurance-reglementation"
 wp_id: 1147
 wp_locale: "fr"
